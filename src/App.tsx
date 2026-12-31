@@ -1,58 +1,39 @@
-import { useState, useEffect } from "react";
-import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
 import { FloatingButtons } from "./components/FloatingButtons";
+import { Navbar } from "./components/Navbar";
+import { CarDetails } from "./pages/CarDetails";
+import { Contact } from "./pages/Contact";
 import { Home } from "./pages/Home";
 import { Inventory } from "./pages/Inventory";
-import { CarDetails } from "./pages/CarDetails";
 import { Sell } from "./pages/Sell";
-import { Contact } from "./pages/Contact";
-
-type Page = "home" | "inventory" | "car-details" | "sell" | "contact";
+import { useRoute } from "./lib/router";
 
 export function App() {
-  const [currentPage, setCurrentPage] = useState<Page>("home");
-  const [currentCarId, setCurrentCarId] = useState<number>(1);
-
-  const navigate = (page: string, carId?: number) => {
-    setCurrentPage(page as Page);
-    if (carId !== undefined) setCurrentCarId(carId);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  // Handle browser back/forward (basic history support)
-  useEffect(() => {
-    const handlePopState = () => {
-      const hash = window.location.hash.slice(1) as Page;
-      if (hash) setCurrentPage(hash);
-    };
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, []);
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case "home":
-        return <Home onNavigate={navigate} />;
-      case "inventory":
-        return <Inventory onNavigate={navigate} />;
-      case "car-details":
-        return <CarDetails carId={currentCarId} onNavigate={navigate} />;
-      case "sell":
-        return <Sell onNavigate={navigate} />;
-      case "contact":
-        return <Contact />;
-      default:
-        return <Home onNavigate={navigate} />;
-    }
-  };
+  const route = useRoute();
+  // A vehicle detail page belongs under the Inventory section for nav highlighting.
+  const currentPage = route.page === "car" ? "inventory" : route.page;
 
   return (
-    <div className="min-h-screen bg-[#0B0B0D]">
-      <Navbar currentPage={currentPage} onNavigate={navigate} />
-      <main>{renderPage()}</main>
-      <Footer onNavigate={navigate} />
-      <FloatingButtons onNavigate={navigate} />
+    <div className="min-h-screen bg-ink text-cream font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-gold focus:text-ink focus:px-4 focus:py-2 focus:text-xs focus:uppercase focus:tracking-[0.18em] focus:font-semibold"
+      >
+        Skip to content
+      </a>
+
+      <Navbar currentPage={currentPage} />
+
+      <main id="main-content">
+        {route.page === "home" && <Home />}
+        {route.page === "inventory" && <Inventory />}
+        {route.page === "car" && <CarDetails carId={route.carId ?? 1} />}
+        {route.page === "sell" && <Sell />}
+        {route.page === "contact" && <Contact />}
+      </main>
+
+      <Footer />
+      <FloatingButtons />
     </div>
   );
 }

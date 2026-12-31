@@ -23,6 +23,8 @@ export interface Car {
   };
   description: string;
   badge?: string;
+  /** Shown in the "Featured vehicles" strip on the home page. */
+  featured?: boolean;
 }
 
 export const cars: Car[] = [
@@ -40,6 +42,7 @@ export const cars: Car[] = [
     condition: "Tokunbo",
     category: "SUV",
     badge: "Featured",
+    featured: true,
     images: [
       "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=1200&q=85",
       "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=1200&q=85",
@@ -55,7 +58,7 @@ export const cars: Car[] = [
       drivetrain: "4MATIC AWD",
     },
     description:
-      "The iconic Mercedes-AMG G63 — a legend redefined. Commanding presence meets uncompromising performance. This unit is in pristine condition, fully optioned with Night Package, AMG Performance Exhaust, and Burmester Surround Sound.",
+      "The iconic Mercedes-AMG G63 — a legend redefined. Commanding presence meets uncompromising performance. This unit is fully optioned with the Night Package, AMG Performance Exhaust and Burmester Surround Sound.",
   },
   {
     id: 2,
@@ -71,6 +74,7 @@ export const cars: Car[] = [
     condition: "Tokunbo",
     category: "SUV",
     badge: "New Arrival",
+    featured: true,
     images: [
       "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=1200&q=85",
       "https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=1200&q=85",
@@ -86,7 +90,7 @@ export const cars: Car[] = [
       drivetrain: "All-Wheel Drive",
     },
     description:
-      "The pinnacle of British luxury. This Range Rover Autobiography SWB is finished in Santorini Black with Ebony/Ivory interior. Equipped with Executive Comfort Seats, Meridian Signature Sound, and the Advanced Off-Road Capability Package.",
+      "The pinnacle of British luxury. This Range Rover Autobiography SWB is finished in Santorini Black with an Ebony/Ivory interior, and is equipped with Executive Comfort Seats and Meridian Signature Sound.",
   },
   {
     id: 3,
@@ -101,6 +105,7 @@ export const cars: Car[] = [
     color: "Frozen Black Metallic",
     condition: "Tokunbo",
     category: "SUV",
+    featured: true,
     images: [
       "https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200&q=85",
       "https://images.unsplash.com/photo-1617531653332-bd46c16f7d5f?w=1200&q=85",
@@ -116,7 +121,7 @@ export const cars: Car[] = [
       drivetrain: "xDrive AWD",
     },
     description:
-      "BMW's flagship SUV in its most powerful guise. The X7 M60i commands attention with its imposing split-headlight design and delivers supercar-rivalling performance. Full M Sport Package, Sky Lounge Panoramic Roof, and Bowers & Wilkins Diamond Surround Sound.",
+      "BMW's flagship SUV in its most powerful guise. The X7 M60i commands attention with its imposing split-headlight design and delivers supercar-rivalling performance, with the full M Sport Package and Bowers & Wilkins Diamond Surround Sound.",
   },
   {
     id: 4,
@@ -147,7 +152,7 @@ export const cars: Car[] = [
       drivetrain: "TNGA-F AWD",
     },
     description:
-      "The LX 600 Ultra Luxury — Lexus's ultimate expression of comfort and refinement. The 4-seat Ultra Luxury configuration offers massage seats, dual 11.6\" rear screens, and an exclusive Kiriko glass effect trim that must be experienced in person.",
+      "The LX 600 Ultra Luxury — Lexus's ultimate expression of comfort and refinement. The 4-seat configuration offers massage seats, dual rear screens and an exclusive Kiriko glass-effect trim.",
   },
   {
     id: 5,
@@ -177,7 +182,7 @@ export const cars: Car[] = [
       drivetrain: "Porsche Traction Management AWD",
     },
     description:
-      "The Cayenne Turbo GT is the fastest Cayenne ever built — a track-focused SUV that defies physics. Coilover suspension, carbon-ceramic brakes, and GT Sport steering wheel. 0-100 in 3.3 seconds. A genuine supercar in SUV clothing.",
+      "The Cayenne Turbo GT is the fastest Cayenne ever built — a track-focused SUV with coilover suspension, carbon-ceramic brakes and a GT Sport steering wheel. 0–100 km/h in 3.3 seconds.",
   },
   {
     id: 6,
@@ -208,21 +213,44 @@ export const cars: Car[] = [
       drivetrain: "Kinetic Dynamic Suspension AWD",
     },
     description:
-      "The all-new Land Cruiser 300 GR Sport — Toyota's most capable and luxurious off-roader ever. KDSS suspension, Multi-Terrain Monitor, and a stunning GR Sport body kit. This is the vehicle that conquers both the city and the wild.",
+      "The all-new Land Cruiser 300 GR Sport — Toyota's most capable and luxurious off-roader, with KDSS suspension, Multi-Terrain Monitor and a GR Sport body kit.",
   },
 ];
 
-export const getBadgeColor = (badge?: string) => {
+export function getCar(id: number): Car {
+  return cars.find((c) => c.id === id) ?? cars[0];
+}
+
+/** Meaningful alt text for a vehicle photo. */
+export function carImageAlt(car: Car, index: number): string {
+  return `${car.year} ${car.name} (${car.condition}) — photo ${index + 1} of ${car.images.length}`;
+}
+
+/** Photo caption / alt text for a section background image. */
+export function carImageAltSimple(car: Car): string {
+  return `${car.year} ${car.name} — ${car.color}, ${car.condition}`;
+}
+
+type BadgeTone = "gold" | "green" | "neutral" | "red";
+
+const badgeStyles: Record<BadgeTone, string> = {
+  gold: "bg-gold text-ink",
+  green: "bg-emerald-400/90 text-ink",
+  neutral: "bg-cream/90 text-ink",
+  red: "bg-red-500/90 text-white",
+};
+
+export function getBadgeStyle(badge?: string): string {
   switch (badge) {
     case "Featured":
-      return "bg-[#C6A45C] text-[#0B0B0D]";
-    case "New Arrival":
-      return "bg-emerald-500 text-white";
-    case "Hot":
-      return "bg-red-500 text-white";
+      return badgeStyles.gold;
     case "Brand New":
-      return "bg-blue-500 text-white";
+      return badgeStyles.green;
+    case "Hot":
+      return badgeStyles.red;
+    case "New Arrival":
+      return badgeStyles.neutral;
     default:
-      return "bg-[#C6A45C] text-[#0B0B0D]";
+      return badgeStyles.gold;
   }
-};
+}

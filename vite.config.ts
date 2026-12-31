@@ -1,4 +1,3 @@
-
 import path from "path";
 import { fileURLToPath } from "url";
 import tailwindcss from "@tailwindcss/vite";
@@ -11,13 +10,25 @@ const __dirname = path.dirname(__filename);
 
 // https://vite.dev/config/
 export default defineConfig({
-  // ADD THIS LINE: It tells Vite your site is at /lekkiluxurycars/
-  base: "/lekkiluxurycars/", 
-  
+  // The site is deployed as a GitHub Pages project site at /lekkiluxurycars/
+  base: "/lekkiluxurycars/",
+
   plugins: [react(), tailwindcss(), viteSingleFile()],
+
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "src"),
     },
+  },
+
+  server: {
+    host: "0.0.0.0",
+    // The app is previewed through a proxy host that changes per session.
+    allowedHosts: true,
+  },
+
+  preview: {
+    host: "0.0.0.0",
+    allowedHosts: true,
   },
 });
