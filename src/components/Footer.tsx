@@ -151,6 +151,17 @@ export function Footer() {
         <div className="border-t border-cream/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-muted text-xs text-center md:text-left">
             © {year} {BUSINESS.name}. All rights reserved. {BUSINESS.tagline}.
+            <span className="block mt-1 md:inline">
+              Designed by{" "}
+              <a
+                href="http://gagatech.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gold hover:underline"
+              >
+                Gaga Tech
+              </a>
+            </span>
           </p>
           <a
             href={BUSINESS.googlePlaceUrl}
