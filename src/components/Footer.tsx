@@ -1,82 +1,87 @@
-interface FooterProps {
-  onNavigate: (page: string) => void;
-}
+import { BUSINESS, GENERIC_ENQUIRY, whatsappUrl } from "../config";
+import { cars } from "../data/cars";
+import { Icon } from "../lib/icons";
+import { navigate, type Page } from "../lib/router";
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  const explore: { label: string; page: Page }[] = [
+    { label: "Home", page: "home" },
+    { label: "Inventory", page: "inventory" },
+    { label: "Sell Your Car", page: "sell" },
+    { label: "Contact Us", page: "contact" },
+  ];
+
   return (
-    <footer className="bg-[#0B0B0D] border-t border-[#C6A45C]/10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+    <footer className="bg-ink border-t border-gold/10">
+      <div className="container-x pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr] gap-12 mb-14">
           {/* Brand */}
-          <div className="lg:col-span-1">
-            <div className="mb-5">
-              <p className="font-['Playfair_Display'] text-2xl font-bold text-[#E5E5E5] tracking-wider">
-                LEKKI LUXURY
-              </p>
-              <p className="text-[10px] text-[#C6A45C] tracking-[0.4em] uppercase font-['Inter'] mt-0.5">
-                Cars
-              </p>
-            </div>
-            <p className="text-[#A8A8A8] text-sm leading-relaxed font-['Inter'] mb-6">
-              Lagos's most trusted destination for ultra-premium vehicles. We curate only the finest automobiles for discerning clients.
+          <div>
+            <p className="font-display text-2xl font-semibold tracking-[0.06em] text-cream">
+              LEKKI&nbsp;LUXURY
             </p>
-            <div className="flex gap-4">
-              {["IG", "FB", "TW", "YT"].map((s) => (
+            <p className="text-[10px] tracking-[0.42em] uppercase text-gold mt-1 mb-5">
+              Cars
+            </p>
+            <p className="text-muted text-sm leading-relaxed mb-6 max-w-xs">
+              Premium and Tokunbo vehicles, carefully sourced and inspected, from our
+              showroom in Lekki Phase 1, Lagos.
+            </p>
+            <p className="text-muted text-xs leading-relaxed">
+              Directed by {BUSINESS.leader.name}, {BUSINESS.leader.role}.
+            </p>
+            <div className="flex gap-3">
+              {BUSINESS.socials.map((social) => (
                 <a
-                  key={s}
-                  href="#"
-                  className="w-9 h-9 border border-[#C6A45C]/30 flex items-center justify-center text-xs text-[#C6A45C] hover:bg-[#C6A45C] hover:text-[#0B0B0D] transition-all duration-300 font-['Inter'] font-semibold"
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Lekki Luxury Cars on ${social.label}`}
+                  className="w-9 h-9 border border-gold/25 flex items-center justify-center text-gold hover:bg-gold hover:text-ink transition-colors"
                 >
-                  {s}
+                  <Icon name={social.icon} className="w-4 h-4" />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-['Playfair_Display'] text-[#E5E5E5] font-semibold mb-6 text-lg">
-              Navigation
-            </h4>
+          {/* Explore */}
+          <nav aria-label="Footer">
+            <h3 className="text-sm font-semibold tracking-[0.18em] uppercase text-cream mb-5">
+              Explore
+            </h3>
             <ul className="space-y-3">
-              {[
-                { label: "Home", page: "home" },
-                { label: "Inventory", page: "inventory" },
-                { label: "Sell Your Car", page: "sell" },
-                { label: "Contact Us", page: "contact" },
-              ].map((link) => (
+              {explore.map((link) => (
                 <li key={link.page}>
                   <button
-                    onClick={() => onNavigate(link.page)}
-                    className="text-[#A8A8A8] hover:text-[#C6A45C] text-sm font-['Inter'] transition-colors duration-300 tracking-wide"
+                    type="button"
+                    onClick={() => navigate(link.page)}
+                    className="text-muted hover:text-gold text-sm transition-colors"
                   >
                     {link.label}
                   </button>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Inventory */}
+          {/* Vehicles */}
           <div>
-            <h4 className="font-['Playfair_Display'] text-[#E5E5E5] font-semibold mb-6 text-lg">
-              Our Fleet
-            </h4>
+            <h3 className="text-sm font-semibold tracking-[0.18em] uppercase text-cream mb-5">
+              Featured Vehicles
+            </h3>
             <ul className="space-y-3">
-              {[
-                "Mercedes-AMG G63",
-                "Range Rover Autobiography",
-                "BMW X7 M60i",
-                "Lexus LX 600",
-                "Porsche Cayenne",
-                "Land Cruiser 300",
-              ].map((car) => (
-                <li key={car}>
+              {cars.map((car) => (
+                <li key={car.id}>
                   <button
-                    onClick={() => onNavigate("inventory")}
-                    className="text-[#A8A8A8] hover:text-[#C6A45C] text-sm font-['Inter'] transition-colors duration-300 text-left tracking-wide"
+                    type="button"
+                    onClick={() => navigate("car", car.id)}
+                    className="text-muted hover:text-gold text-sm transition-colors text-left"
                   >
-                    {car}
+                    {car.year} {car.name}
                   </button>
                 </li>
               ))}
@@ -85,60 +90,77 @@ export function Footer({ onNavigate }: FooterProps) {
 
           {/* Contact */}
           <div>
-            <h4 className="font-['Playfair_Display'] text-[#E5E5E5] font-semibold mb-6 text-lg">
-              Get In Touch
-            </h4>
-            <ul className="space-y-4">
+            <h3 className="text-sm font-semibold tracking-[0.18em] uppercase text-cream mb-5">
+              Visit Us
+            </h3>
+            <ul className="space-y-4 text-sm">
               <li className="flex gap-3">
-                <span className="text-[#C6A45C] mt-0.5">📍</span>
-                <span className="text-[#A8A8A8] text-sm font-['Inter'] leading-relaxed">
-                  12 Admiralty Way, Lekki Phase 1,<br />Lagos, Nigeria
+                <Icon name="pin" className="w-4 h-4 text-gold flex-none mt-0.5" />
+                <span className="text-muted leading-relaxed">
+                  {BUSINESS.address.line1},
+                  <br />
+                  {BUSINESS.address.line2}
                 </span>
               </li>
-              <li className="flex gap-3">
-                <span className="text-[#C6A45C]">📞</span>
+              <li>
                 <a
-                  href="tel:08147738614"
-                  className="text-[#A8A8A8] hover:text-[#C6A45C] text-sm font-['Inter'] transition-colors duration-300"
+                  href={BUSINESS.telHref}
+                  className="flex gap-3 text-muted hover:text-gold transition-colors"
                 >
-                  +234 814 7738 614
+                  <Icon name="phone" className="w-4 h-4 text-gold flex-none mt-0.5" />
+                  {BUSINESS.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={whatsappUrl(GENERIC_ENQUIRY)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex gap-3 text-muted hover:text-gold transition-colors"
+                >
+                  <Icon name="whatsapp" className="w-4 h-4 text-gold flex-none mt-0.5" />
+                  WhatsApp
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${BUSINESS.email}`}
+                  className="flex gap-3 text-muted hover:text-gold transition-colors break-all"
+                >
+                  <Icon name="mail" className="w-4 h-4 text-gold flex-none mt-0.5" />
+                  {BUSINESS.email}
                 </a>
               </li>
               <li className="flex gap-3">
-                <span className="text-[#C6A45C]">✉</span>
-                <a
-                  href="mailto:hello@lekkilvuxurycars.com"
-                  className="text-[#A8A8A8] hover:text-[#C6A45C] text-sm font-['Inter'] transition-colors duration-300"
-                >
-                  hello@lekkiluxurycars.com
-                </a>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-[#C6A45C]">🕐</span>
-                <span className="text-[#A8A8A8] text-sm font-['Inter']">
-                  Mon–Sat: 9AM – 7PM
-                </span>
+                <Icon name="clock" className="w-4 h-4 text-gold flex-none mt-0.5" />
+                <span className="text-muted">{BUSINESS.hours.full}</span>
               </li>
             </ul>
+            <a
+              href={BUSINESS.mapsDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm mt-6"
+            >
+              Get Directions
+              <Icon name="arrowUpRight" className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-[#C6A45C]/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-[#A8A8A8] text-xs font-['Inter'] tracking-wide">
-            © 2026 Lekki Luxury Cars. All rights reserved. Where Luxury Meets Trust.
+        <div className="border-t border-cream/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-muted text-xs text-center md:text-left">
+            © {year} {BUSINESS.name}. All rights reserved. {BUSINESS.tagline}.
           </p>
-          <div className="flex gap-6">
-            {["Privacy Policy", "Terms of Service"].map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="text-[#A8A8A8] hover:text-[#C6A45C] text-xs font-['Inter'] transition-colors duration-300"
-              >
-                {item}
-              </a>
-            ))}
-          </div>
+          <a
+            href={BUSINESS.googlePlaceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-muted hover:text-gold text-xs transition-colors"
+          >
+            <Icon name="star" className="w-3.5 h-3.5" />
+            Rated {BUSINESS.rating} on Google ({BUSINESS.reviewCount} reviews)
+          </a>
         </div>
       </div>
     </footer>
